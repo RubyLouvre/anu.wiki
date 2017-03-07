@@ -7,15 +7,13 @@ context只传递一层
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
     <script src='./dist/jsx-parser.js'></script>
-    <script src='./dist/genCode.js'></script>
+    <script src='./dist/evalJSX.js'></script>
     <script src='./dist/anu.js'></script>
     <script>
     
 
         var Parent = anu.createClass({
-            childContextTypes: {
-                value: anu.PropTypes.string
-            },
+          
 
             render: function() {
                 return evalJSX(`
@@ -64,7 +62,7 @@ context只传递一层
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
     <script src='./dist/jsx-parser.js'></script>
-    <script src='./dist/genCode.js'></script>
+    <script src='./dist/evalJSX.js'></script>
     <script src='./dist/anu.js'></script>
     <script>
         var Children = anu.createClass({
