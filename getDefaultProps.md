@@ -103,5 +103,35 @@ class Rect extends anu.Component {
             anu.render(Rect, document.body)
         }
 ```
+es6 class+ Static getter
+```javascript
+  class Rect extends anu.Component {
+            static get defaultProps() {
+                return {
+                    width: 100,
+                    height: 120,
+                    x: 0,
+                    y: 0
+                }
+            }
+            render() {
+                return evalJSX('<Inner {...this.props} />', {
+                    Inner: Inner,
+                    this: this
+                })
+            }
+        }
 
+
+        function Inner(props, context) {
+            return evalJSX(`<div>width {props.width} * height {props.height}</div>`, {
+                this: this,
+                props: props
+            })
+        }
+
+        window.onload = function() {
+            anu.render(Rect, document.body)
+        }
+```
 https://github.com/facebook/react-native/issues/1772#issuecomment-237644907
