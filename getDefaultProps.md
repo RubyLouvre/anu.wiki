@@ -48,7 +48,7 @@ es5风格createClass中使用getDefaultProps方法
 
 es6风格使用getDefaultProps方法
 
-```
+```javascript
  class Parent extends anu.Component {
             getDefaultProps() {
                 return {
@@ -75,7 +75,7 @@ es6风格使用getDefaultProps方法
         }
 ```
 es6风格的类加es5方式的类属性
-```
+```javascript
 class Rect extends anu.Component {
 
             render() {
