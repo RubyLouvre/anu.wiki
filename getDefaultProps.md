@@ -1,3 +1,4 @@
+es5风格createClass中使用getDefaultProps方法
 ```html
 <!DOCTYPE html>
 <html>
@@ -45,7 +46,7 @@
 </html>
 ```
 
-或者
+es6风格使用getDefaultProps方法
 
 ```
  class Parent extends anu.Component {
@@ -73,3 +74,34 @@
             anu.render(Parent, document.body)
         }
 ```
+es6风格的类加es5方式的类属性
+```
+class Rect extends anu.Component {
+
+            render() {
+                return evalJSX('<Inner {...this.props} />', {
+                    Inner: Inner,
+                    this: this
+                })
+            }
+        }
+        Rect.defaultProps = {
+            width: 100,
+            height: 120,
+            x: 0,
+            y: 0
+        }
+
+        function Inner(props, context) {
+            return evalJSX(`<div>width {props.width} * height {props.height}</div>`, {
+                this: this,
+                props: props
+            })
+        }
+
+        window.onload = function() {
+            anu.render(Rect, document.body)
+        }
+```
+
+https://github.com/facebook/react-native/issues/1772#issuecomment-237644907
