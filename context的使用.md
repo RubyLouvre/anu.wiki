@@ -1,121 +1,49 @@
-
-context只传递一层
+props只能往下传递一层，context可以往下传递许多层
 ```html
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
-    <script src='./dist/jsx-parser.js'></script>
-    <script src='./dist/evalJSX.js'></script>
-    <script src='./dist/anu.js'></script>
-    <script>
-    
-
-        var Parent = anu.createClass({
-          
-
-            render: function() {
-                return evalJSX(`
-    	<div id="333">
-        {this.context.value}
-      </div>`, {
-                    this: this
-                });
+   
+    <script src='./dist/React.js'></script>
+    <script src="./test/babel.js"></script>
+    <script type='text/babel'>
+  
+        class Parent extends React.Component{
+        
+            render() {
+    	       return (<div className="parent"><Son /></div>)
             }
-        });
+        }
+       class Son extends React.Component{
+        
+            render() {
+    	       return (<div className="son"> {this.context.value} </div>)
+            }
+        }
 
-        var App = anu.createClass({
-            getChildContext: function() {
+       class App extends React.Component{
+            getChildContext() {
                 return {
-                    value: '6666'
+                    value: 666
                 };
-            },
-            render: function() {
-                return evalJSX(`
-      <Parent/>`, {
-                    this: this,
-                    Parent: Parent
-                });
             }
-        });
+            render() {
+    	       return (<div className='app'><Parent /></div>)
+            }
+        };
+
 
         window.onload = function() {
-            var result = anu.render(anu.createElement(App), document.body)
-            console.log(result)
+            ReactDOM.render(<App />, document.getElementById('example'));
         }
     </script>
 </head>
 
 <body>
-    <div>这个默认会被清掉</div>
-</body>
-
-</html>
-```
-
-传递多层
-```html
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width">
-    <script src='./dist/jsx-parser.js'></script>
-    <script src='./dist/evalJSX.js'></script>
-    <script src='./dist/anu.js'></script>
-    <script>
-        var Children = anu.createClass({
-
-            render: function() {
-                return evalJSX(`<span>{this.context.papa || '并没有context'}</span>`, {
-                    this: this
-                })
-            }
-        });
-
-
-        var Parent = anu.createClass({
-            getChildContext: function() {
-                return {
-                    papa: 'papa'
-                };
-            },
-
-            render: function() {
-                return evalJSX(`
-    	<div class="parent">{this.props.children}</div>`, {
-                    this: this
-                });
-            }
-        });
-
-        var App = anu.createClass({
-            getChildContext: function() {
-                return {
-                    value: '6666'
-                };
-            },
-            render: function() {
-                return evalJSX(`
-      <Parent><Children/></Parent>`, {
-                    this: this,
-                    Children: Children,
-                    Parent: Parent
-                });
-            }
-        });
-
-        window.onload = function() {
-            var result = anu.render(anu.createElement(App), document.body)
-            console.log(result)
-        }
-    </script>
-</head>
-
-<body>
-
-    <div>这个默认会被清掉</div>
+    <div id='example'>这个默认会被清掉</div>
 </body>
 
 </html>
