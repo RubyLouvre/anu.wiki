@@ -1,4 +1,5 @@
 anu没有提供React.createClass，建议一律使用es6的类定义。
+[Writing “getInitialState” using ES6 standards](http://stackoverflow.com/questions/38212543/writing-getinitialstate-using-es6-standards)
 ```html
 <!DOCTYPE html>
 <html>
