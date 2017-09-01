@@ -26,7 +26,7 @@ anu完全兼容官方的chrome开发者工具
         }
     </style>
     <script type='text/javascript' src="./dist/React.js"></script>
-    <script type='text/javascript' src="./dist/devtools.js"></script>
+    <script type='text/javascript' src="./lib/devtools.js"></script>
     <script src="./test/redux.js"></script>
     <script src="./test/react-redux.js"></script>
     <script src="./test/babel.js"></script>
