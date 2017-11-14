@@ -1,4 +1,5 @@
-createPortal是基于新设计的diffChildren方法，能处理多个节点的移除与添加。
+createPortal是依赖新设计的diffChildren方法，能处理多个节点的移除与添加。
+弹窗里面的事件能冒泡到生成的弹窗的容器上来，因此我也重构了事件系统，让它基于虚拟DOM树冒泡。
 
 ```html
 <!DOCTYPE html>
@@ -6,7 +7,8 @@ createPortal是基于新设计的diffChildren方法，能处理多个节点的�
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
-    <script src="./dist/React.js"></script>
+   <script src="./dist/React.js"></script>
+   <!--<script src="./test/react.development.js"></script>
     <script src="./test/react-dom.development.js"></script>-->
 
     <script src="./test/babel.js"></script>
@@ -36,7 +38,8 @@ createPortal是基于新设计的diffChildren方法，能处理多个节点的�
           constructor(props) {
             super(props);
             this.state = {
-              show: false
+              show: false,
+              xxx: 1
             }
           }
           
@@ -66,7 +69,7 @@ createPortal是基于新设计的diffChildren方法，能处理多个节点的�
                 <div>Click me to show the Portal content</div>
                 <div>State: {show && 'visible' || 'hidden'}</div>
                 {show && <Portal>
-                  <div style={{background: '#ffeebb',height:200}}>
+                  <div style={{background: '#ffeebb',height:200}}>{this.state.xxx}
                     <button onClick={this._close.bind(this)}>&times; close portal</button>
                   </div>
                 </Portal>}
@@ -83,6 +86,9 @@ createPortal是基于新设计的diffChildren方法，能处理多个节点的�
             this.node.className = "dynamic"
             document.body.appendChild(this.node);
           }
+          componentWillUnmount(){
+           // document.body.removeChild(this.node);
+          }
           
           render() {
             return ReactDOM.createPortal(this.props.children, this.node);
@@ -96,3 +102,33 @@ createPortal是基于新设计的diffChildren方法，能处理多个节点的�
 
 </html>
 ```
+事件系统的重要改变
+```javascript
+function collectPaths(from, end) {
+    var paths = [];
+    var node = from;
+    while (node && !node.__events) {
+        node = node.parentNode;
+        if (end === from) {
+            return paths;
+        }
+    }
+    if(!node || node.nodeType >1 ){//如果跑到document上
+        return paths;
+    }
+    var vnode = node.__events.vnode;
+    do {
+        if (vnode.vtype === 1) {
+            var dom = vnode.stateNode;
+            if (dom === end) {
+                break;
+            }
+            if (dom.__events) {
+                paths.push({ dom: dom, events: dom.__events });
+            }
+        }
+    } while ((vnode = vnode.return));// eslint-disable-line
+    return paths;
+}
+```
+
