@@ -1,3 +1,5 @@
+createPortal是基于新设计的diffChildren方法，能处理多个节点的移除与添加。
+
 ```html
 <!DOCTYPE html>
 <html>
@@ -5,7 +7,6 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
     <script src="./dist/React.js"></script>
-   <!-- <script src="./test/react.development.js"></script>
     <script src="./test/react-dom.development.js"></script>-->
 
     <script src="./test/babel.js"></script>
@@ -49,7 +50,7 @@
           }
           
           _close(e) {
-            e.stopPropagation()
+           // e.stopPropagation()
             console.log(e.target)
             console.log("hide")
             document.getElementById('console').innerHTML = '';
@@ -60,8 +61,8 @@
             const {show} = this.state;
             
             return (
-                <div className="Container" onClick={()=>{ console.log("测试stopPropagation")}}>
-              <div style={{background: '#00bcd4'}} onClick={this._show.bind(this)}>
+                <div className="Container" onClick={()=>{ console.log("能接受到Portal冒泡上来的事件")}}>
+              <div className="hasClick" style={{background: '#00bcd4'}} onClick={this._show.bind(this)}>
                 <div>Click me to show the Portal content</div>
                 <div>State: {show && 'visible' || 'hidden'}</div>
                 {show && <Portal>
@@ -79,11 +80,11 @@
           constructor(props) {
             super(props);
             this.node = document.createElement('div');
+            this.node.className = "dynamic"
             document.body.appendChild(this.node);
           }
           
           render() {
-              console.log("this.props.children",this.props.children)
             return ReactDOM.createPortal(this.props.children, this.node);
           }
         }
@@ -94,5 +95,4 @@
 </body>
 
 </html>
-
 ```
