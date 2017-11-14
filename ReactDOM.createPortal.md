@@ -4,9 +4,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
-    <script type='text/javascript' src="./test/react-dom.js"></script>-->
-    <script src="./test/react.development.js"></script>
-    <script src="./test/react-dom.development.js"></script>
+    <script src="./dist/React.js"></script>
+   <!-- <script src="./test/react.development.js"></script>
+    <script src="./test/react-dom.development.js"></script>-->
 
     <script src="./test/babel.js"></script>
    
@@ -31,8 +31,7 @@
 
         var container = document.getElementById("example")
       
-        class Container extends React.Component
-        {
+        class Container extends React.Component {
           constructor(props) {
             super(props);
             this.state = {
@@ -41,6 +40,9 @@
           }
           
           _show() {
+            if(this.state.show){
+                return //防止创建多个弹窗
+            }
             console.log("show")
             document.getElementById('console').innerHTML += 'SHOW<br>';
             this.setState({show: true});
@@ -48,6 +50,7 @@
           
           _close(e) {
             e.stopPropagation()
+            console.log(e.target)
             console.log("hide")
             document.getElementById('console').innerHTML = '';
             this.setState({show: false});
@@ -57,21 +60,22 @@
             const {show} = this.state;
             
             return (
-              <div style={{background: 'red'}} onClick={this._show.bind(this)}>
+                <div className="Container" onClick={()=>{ console.log("测试stopPropagation")}}>
+              <div style={{background: '#00bcd4'}} onClick={this._show.bind(this)}>
                 <div>Click me to show the Portal content</div>
                 <div>State: {show && 'visible' || 'hidden'}</div>
                 {show && <Portal>
-                  <div style={{background: 'green'}}>
+                  <div style={{background: '#ffeebb',height:200}}>
                     <button onClick={this._close.bind(this)}>&times; close portal</button>
                   </div>
                 </Portal>}
+              </div>
               </div>
             )
           }
         }
         
-        class Portal extends React.Component
-        {
+        class Portal extends React.Component{
           constructor(props) {
             super(props);
             this.node = document.createElement('div');
@@ -79,10 +83,11 @@
           }
           
           render() {
+              console.log("this.props.children",this.props.children)
             return ReactDOM.createPortal(this.props.children, this.node);
           }
         }
-        ReactDOM.render(<Container />, document.getElementById('example'));
+       var s = ReactDOM.render(<Container />, document.getElementById('example'));
         
         
                </script>
