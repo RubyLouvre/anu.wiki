@@ -1,6 +1,5 @@
 为了兼容老版本，anu还是乖乖支持这个老API（1.0.4+）
 ```html
-
 <!DOCTYPE html>
 <html>
   <head>
@@ -56,5 +55,87 @@ ReactDOM.render(
     </script>
   </body>
 </html>
+```
+
+
+```html
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+   <script type='text/javascript' src="./dist/React.js"></script>
+   <script type='text/javascript' src="./lib/createClass.js"></script>
+   <!-- <script type='text/javascript' src="./react.js"></script>
+      <script type='text/javascript' src="./react-dom.js"></script>-->
+    <script type='text/javascript' src="./lib/ReactTestUtils.js"></script>
+    <script type='text/javascript' src="./lib/babel.js"></script>
+
+</head>
+
+<body>
+
+    <pre>React 15 </pre>
+
+
+    <div id='root' class="root">
+
+    </div>
+    <script type='text/babel'>
+          var container = document.getElementById("root")
+          var PropTypes = React.PropTypes
+          if (!window.ReactDOM) {
+              window.ReactDOM = React;
+          }
+          var expect = function(a) {
+              return {
+                  toBe: function(b) {
+                      console.log(a, 'vs\n', b, a === b);
+                  },
+                  toEqual(b) {
+                      console.log(a, 'vs\n', b, a + '' === b + '');
+                  },
+                  toMatch(reg){
+                    console.log(a, 'vs', reg, reg.test(a)); 
+                  },
+                  toWarnDev(b){
+                    throw b
+                  }
+              };
+         }; 
+ var InputControlES5 = createReactClass({
+  
+    defaultProps: { //组件默认的props对象
+        initialValue: ''
+    },
+    // 设置 initial state
+    getInitialState: function() {//组件相关的状态对象
+        return {
+            text: this.props.initialValue || 'placeholder'
+        };
+    },
+    handleChange: function(event) {
+        this.setState({ //this represents react component instance
+            text: event.target.value
+        });
+    },
+    render: function() {
+        return (
+            <div>
+                Type something:
+                <input onChange={this.handleChange} value={this.state.text} />
+                <p>{this.state.text}</p>
+            </div>
+        );
+    }
+});
+var a = ReactDOM.render(<InputControlES5 />, container)
+console.log(a)
+    </script>
+
+
+</html>
+
 
 ```
