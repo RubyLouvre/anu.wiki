@@ -6,7 +6,7 @@ ReactIE下多暴露了一个miniCreateClass方法
 <head>
   <meta charset="UTF-8" />
   <title>Document</title>
-  <!--<script src="https://unpkg.com/anujs@1.5.6/dist/React.js"></script>-->
+   <script src="./lib/polyfill.js"></script>
   <script src="./dist/ReactIE.js"></script>
   <script>
       console.log('...............')
